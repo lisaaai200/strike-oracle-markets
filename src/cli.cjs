@@ -3,7 +3,7 @@
 //   WALLET=./burner.json node src/cli.cjs create --feed SOL --minutes 15 [--strike 72.15 | --offset-bps 0] [--liquidity 50]
 //   WALLET=./burner.json node src/cli.cjs watch     # resolve due markets as soon as Pyth publishes past endTs
 //   WALLET=./burner.json node src/cli.cjs resolve   # one pass
-//   node src/cli.cjs snapshot [--authority <pubkey>] # write web/data.json for the dashboard
+//   node src/cli.cjs snapshot [--authority <pubkey>] # write docs/data.json for the dashboard
 const fs = require("fs");
 const path = require("path");
 const { ComputeBudgetProgram } = require("@solana/web3.js");
@@ -128,7 +128,7 @@ async function snapshot(a) {
   }
   markets.sort((x, y) => y.endTs - x.endTs);
   const out = { generatedAt: now, cluster: "devnet", keeper: authority.toBase58(), feeds, markets };
-  const file = path.join(__dirname, "..", "web", "data.json");
+  const file = path.join(__dirname, "..", "docs", "data.json");
   fs.writeFileSync(file, JSON.stringify(out, null, 2));
   console.log(`wrote ${file}: ${markets.length} markets`);
 }

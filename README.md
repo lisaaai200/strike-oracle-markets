@@ -29,9 +29,9 @@ node src/cli.cjs create --feed SOL --minutes 30 --offset-bps 50    # strike 0.5%
 node src/cli.cjs watch                                             # resolves each market seconds after Pyth publishes past endTs
 
 node src/verify.cjs <marketPda>            # anyone, no keys
-node src/cli.cjs snapshot --authority <keeper>   # writes web/data.json for the dashboard
+node src/cli.cjs snapshot --authority <keeper>   # writes docs/data.json for the dashboard
 ```
-Dashboard: `web/index.html` (static; GitHub Pages). It reads the live Pyth price straight from devnet RPC and shows each market's rule, YES price, outcome, settlement tx and verifier checks.
+Dashboard: `docs/index.html` (static; GitHub Pages). It reads the live Pyth price straight from devnet RPC and shows each market's rule, YES price, outcome, settlement tx and verifier checks.
 
 ## Safety
 - `src/config.cjs` refuses any RPC that isn't devnet. The pm-AMM program id is the same on mainnet, so this guard matters.
