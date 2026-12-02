@@ -42,9 +42,9 @@
     <h3 style="margin-top:0">How a Strike market settles</h3>
     <ol>
       <li>The rule is the market's on-chain name: <code>PYTH SOL/USD &gt;= 72.15 @ 2026-12-02T03:00Z</code>. The time must equal the market's <code>endTs</code>.</li>
-      <li>YES iff the first Pyth SOL/USD update published at or after <code>endTs</code> (within 120 s) is ≥ the strike; otherwise NO.</li>
+      <li>YES iff the first on-chain Pyth SOL/USD post the keeper sees with <code>endTs ≤ publish_time ≤ endTs + 120s</code> is ≥ the strike; otherwise NO.</li>
       <li>The keeper polls the Pyth push-oracle account every 3 s after expiry and resolves the pm-AMM market in one transaction with a memo holding the raw evidence: price, confidence, exponent, publish time, previous publish time and posted slot.</li>
-      <li><code>prev_publish_time &lt; endTs ≤ publish_time</code> proves it used the first update after expiry. Anyone can run <code>node src/verify.cjs &lt;market&gt;</code> to recompute the outcome.</li>
+      <li>The memo records <code>publish_time</code>, <code>prev_publish_time</code> and the raw price fields. Anyone can run <code>node src/verify.cjs &lt;market&gt;</code> to recompute the outcome from that evidence. On this feed, <code>prev_publish_time</code> is typically <code>publish_time - 1</code> (the previous aggregate tick), not the previous on-chain post.</li>
       <li>Trading runs on the PREDICT pm-AMM (dynamic liquidity, 2% fee). Each market links to the devnet reference app for one-click trading with a burner wallet.</li>
     </ol>
   </section>

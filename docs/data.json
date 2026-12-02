@@ -1,14 +1,425 @@
 {
-  "generatedAt": 1796176046,
+  "generatedAt": 1796177140,
   "cluster": "devnet",
   "keeper": "4FXPJs775W8mUfbBe1nAF1QUGdc5LCxiYgW632HeK7EM",
   "feeds": {
     "SOL": {
-      "price": "72.13000119",
-      "conf": "0.03389881",
-      "publishTime": 1796176027,
+      "price": "72.21511402",
+      "conf": "0.03874098",
+      "publishTime": 1796177120,
       "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
     }
   },
-  "markets": []
+  "markets": [
+    {
+      "pda": "8RV2CM5Gzj4PEXxjWXsUicNAqFnhtWPRYC9Q34zDNtXg",
+      "marketId": "173426433096940",
+      "name": "PYTH SOL/USD >= 72.44 @ 2026-12-02T02:04Z",
+      "rule": {
+        "symbol": "SOL",
+        "strike": "72.44",
+        "endTs": 1796177040
+      },
+      "endTs": 1796177040,
+      "resolved": true,
+      "winningSide": 2,
+      "yesPrice": null,
+      "trade": "https://pm-amm-devnet.vercel.app/market/173426433096940",
+      "verify": {
+        "ok": true,
+        "pda": "8RV2CM5Gzj4PEXxjWXsUicNAqFnhtWPRYC9Q34zDNtXg",
+        "name": "PYTH SOL/USD >= 72.44 @ 2026-12-02T02:04Z",
+        "signature": "3Zm7HPqCF8w8CicszRHd1mGkasngvGCecQmANGfwztA1XHPWrqAyAfRWvR6TsmmfYsfRyaJ2o4LFYN8kKVGodi73",
+        "side": "no",
+        "pyth": {
+          "price": "72.22000119",
+          "conf": "0.04960454",
+          "publishTime": 1796177057,
+          "prevPublishTime": 1796177056,
+          "postedSlot": 528508924,
+          "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+        },
+        "checks": [
+          {
+            "id": "rule-in-name",
+            "ok": true,
+            "detail": "PYTH SOL/USD >= 72.44 @ 2026-12-02T02:04Z"
+          },
+          {
+            "id": "name-time-equals-endTs",
+            "ok": true,
+            "detail": "1796177040 vs 1796177040"
+          },
+          {
+            "id": "resolved",
+            "ok": true,
+            "detail": "winningSide=2"
+          },
+          {
+            "id": "resolution-tx-found",
+            "ok": true,
+            "detail": "3Zm7HPqCF8w8CicszRHd1mGkasngvGCecQmANGfwztA1XHPWrqAyAfRWvR6TsmmfYsfRyaJ2o4LFYN8kKVGodi73"
+          },
+          {
+            "id": "signed-by-market-authority",
+            "ok": true,
+            "detail": "4FXPJs775W8mUfbBe1nAF1QUGdc5LCxiYgW632HeK7EM"
+          },
+          {
+            "id": "memo-rule-matches",
+            "ok": true,
+            "detail": "PYTH SOL/USD >= 72.44 @ 2026-12-02T02:04Z"
+          },
+          {
+            "id": "pyth-account-matches-feed",
+            "ok": true,
+            "detail": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE (expected 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE)"
+          },
+          {
+            "id": "publish-time-in-window",
+            "ok": true,
+            "detail": "pt=1796177057 endTs=1796177040 window=120s"
+          },
+          {
+            "id": "outcome-recomputed",
+            "ok": true,
+            "detail": "72.22000119 vs strike 72.44 -> no"
+          },
+          {
+            "id": "winningSide-matches",
+            "ok": true,
+            "detail": "no"
+          }
+        ]
+      }
+    },
+    {
+      "pda": "9trn77vrcy7gU68GzFEZGqnXSA8rTVTKRLyWZfdbqRjB",
+      "marketId": "214624337303870",
+      "name": "PYTH SOL/USD >= 72.08 @ 2026-12-02T02:04Z",
+      "rule": {
+        "symbol": "SOL",
+        "strike": "72.08",
+        "endTs": 1796177040
+      },
+      "endTs": 1796177040,
+      "resolved": true,
+      "winningSide": 1,
+      "yesPrice": null,
+      "trade": "https://pm-amm-devnet.vercel.app/market/214624337303870",
+      "verify": {
+        "ok": true,
+        "pda": "9trn77vrcy7gU68GzFEZGqnXSA8rTVTKRLyWZfdbqRjB",
+        "name": "PYTH SOL/USD >= 72.08 @ 2026-12-02T02:04Z",
+        "signature": "5t5Ltv1Eqim1LUxikp9EGq2J4qqsFb2up7mUVYxPrhvE7UkBeTJkkahFPJg7GNkmtxP7hkV5bK2GEc7tpCGeKdhi",
+        "side": "yes",
+        "pyth": {
+          "price": "72.22000119",
+          "conf": "0.04960454",
+          "publishTime": 1796177057,
+          "prevPublishTime": 1796177056,
+          "postedSlot": 528508924,
+          "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+        },
+        "checks": [
+          {
+            "id": "rule-in-name",
+            "ok": true,
+            "detail": "PYTH SOL/USD >= 72.08 @ 2026-12-02T02:04Z"
+          },
+          {
+            "id": "name-time-equals-endTs",
+            "ok": true,
+            "detail": "1796177040 vs 1796177040"
+          },
+          {
+            "id": "resolved",
+            "ok": true,
+            "detail": "winningSide=1"
+          },
+          {
+            "id": "resolution-tx-found",
+            "ok": true,
+            "detail": "5t5Ltv1Eqim1LUxikp9EGq2J4qqsFb2up7mUVYxPrhvE7UkBeTJkkahFPJg7GNkmtxP7hkV5bK2GEc7tpCGeKdhi"
+          },
+          {
+            "id": "signed-by-market-authority",
+            "ok": true,
+            "detail": "4FXPJs775W8mUfbBe1nAF1QUGdc5LCxiYgW632HeK7EM"
+          },
+          {
+            "id": "memo-rule-matches",
+            "ok": true,
+            "detail": "PYTH SOL/USD >= 72.08 @ 2026-12-02T02:04Z"
+          },
+          {
+            "id": "pyth-account-matches-feed",
+            "ok": true,
+            "detail": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE (expected 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE)"
+          },
+          {
+            "id": "publish-time-in-window",
+            "ok": true,
+            "detail": "pt=1796177057 endTs=1796177040 window=120s"
+          },
+          {
+            "id": "outcome-recomputed",
+            "ok": true,
+            "detail": "72.22000119 vs strike 72.08 -> yes"
+          },
+          {
+            "id": "winningSide-matches",
+            "ok": true,
+            "detail": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "pda": "HRpBiWDX62TFo6WbRw9KS1Y3KvQZuKUdPcmW31b2YUK7",
+      "marketId": "265029670231589",
+      "name": "PYTH SOL/USD >= 71.86 @ 2026-12-02T02:03Z",
+      "rule": {
+        "symbol": "SOL",
+        "strike": "71.86",
+        "endTs": 1796176980
+      },
+      "endTs": 1796176980,
+      "resolved": true,
+      "winningSide": 1,
+      "yesPrice": null,
+      "trade": "https://pm-amm-devnet.vercel.app/market/265029670231589",
+      "verify": {
+        "ok": true,
+        "pda": "HRpBiWDX62TFo6WbRw9KS1Y3KvQZuKUdPcmW31b2YUK7",
+        "name": "PYTH SOL/USD >= 71.86 @ 2026-12-02T02:03Z",
+        "signature": "i4aX8ziD1z9xPcW3Z6ZPL4aa9hyEsmwii6R5uCLitHJDpgk8aTaDwykUxYWiDiJZdxAq6QshjmtXitzmzg3kmdx",
+        "side": "yes",
+        "pyth": {
+          "price": "72.1741375",
+          "conf": "0.0397375",
+          "publishTime": 1796176993,
+          "prevPublishTime": 1796176992,
+          "postedSlot": 528508655,
+          "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+        },
+        "checks": [
+          {
+            "id": "rule-in-name",
+            "ok": true,
+            "detail": "PYTH SOL/USD >= 71.86 @ 2026-12-02T02:03Z"
+          },
+          {
+            "id": "name-time-equals-endTs",
+            "ok": true,
+            "detail": "1796176980 vs 1796176980"
+          },
+          {
+            "id": "resolved",
+            "ok": true,
+            "detail": "winningSide=1"
+          },
+          {
+            "id": "resolution-tx-found",
+            "ok": true,
+            "detail": "i4aX8ziD1z9xPcW3Z6ZPL4aa9hyEsmwii6R5uCLitHJDpgk8aTaDwykUxYWiDiJZdxAq6QshjmtXitzmzg3kmdx"
+          },
+          {
+            "id": "signed-by-market-authority",
+            "ok": true,
+            "detail": "4FXPJs775W8mUfbBe1nAF1QUGdc5LCxiYgW632HeK7EM"
+          },
+          {
+            "id": "memo-rule-matches",
+            "ok": true,
+            "detail": "PYTH SOL/USD >= 71.86 @ 2026-12-02T02:03Z"
+          },
+          {
+            "id": "pyth-account-matches-feed",
+            "ok": true,
+            "detail": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE (expected 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE)"
+          },
+          {
+            "id": "publish-time-in-window",
+            "ok": true,
+            "detail": "pt=1796176993 endTs=1796176980 window=120s"
+          },
+          {
+            "id": "outcome-recomputed",
+            "ok": true,
+            "detail": "72.1741375 vs strike 71.86 -> yes"
+          },
+          {
+            "id": "winningSide-matches",
+            "ok": true,
+            "detail": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "pda": "Co5TJyJ6D4ocP6LkMBgJbQr1WS19cQoSHrApJQ56Y442",
+      "marketId": "10511296490189",
+      "name": "PYTH SOL/USD >= 72.31 @ 2026-12-02T02:02Z",
+      "rule": {
+        "symbol": "SOL",
+        "strike": "72.31",
+        "endTs": 1796176920
+      },
+      "endTs": 1796176920,
+      "resolved": true,
+      "winningSide": 2,
+      "yesPrice": null,
+      "trade": "https://pm-amm-devnet.vercel.app/market/10511296490189",
+      "verify": {
+        "ok": true,
+        "pda": "Co5TJyJ6D4ocP6LkMBgJbQr1WS19cQoSHrApJQ56Y442",
+        "name": "PYTH SOL/USD >= 72.31 @ 2026-12-02T02:02Z",
+        "signature": "UJaf88KSBEUsmGLa72N4pQTSdnS4wj15QsF8MT1xJRHv6UpeCigXxcMKk99tKzDdv6LMgQ7cma5yKjokxBPaoef",
+        "side": "no",
+        "pyth": {
+          "price": "72.13520386",
+          "conf": "0.03632353",
+          "publishTime": 1796176930,
+          "prevPublishTime": 1796176929,
+          "postedSlot": 528508391,
+          "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+        },
+        "checks": [
+          {
+            "id": "rule-in-name",
+            "ok": true,
+            "detail": "PYTH SOL/USD >= 72.31 @ 2026-12-02T02:02Z"
+          },
+          {
+            "id": "name-time-equals-endTs",
+            "ok": true,
+            "detail": "1796176920 vs 1796176920"
+          },
+          {
+            "id": "resolved",
+            "ok": true,
+            "detail": "winningSide=2"
+          },
+          {
+            "id": "resolution-tx-found",
+            "ok": true,
+            "detail": "UJaf88KSBEUsmGLa72N4pQTSdnS4wj15QsF8MT1xJRHv6UpeCigXxcMKk99tKzDdv6LMgQ7cma5yKjokxBPaoef"
+          },
+          {
+            "id": "signed-by-market-authority",
+            "ok": true,
+            "detail": "4FXPJs775W8mUfbBe1nAF1QUGdc5LCxiYgW632HeK7EM"
+          },
+          {
+            "id": "memo-rule-matches",
+            "ok": true,
+            "detail": "PYTH SOL/USD >= 72.31 @ 2026-12-02T02:02Z"
+          },
+          {
+            "id": "pyth-account-matches-feed",
+            "ok": true,
+            "detail": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE (expected 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE)"
+          },
+          {
+            "id": "publish-time-in-window",
+            "ok": true,
+            "detail": "pt=1796176930 endTs=1796176920 window=120s"
+          },
+          {
+            "id": "outcome-recomputed",
+            "ok": true,
+            "detail": "72.13520386 vs strike 72.31 -> no"
+          },
+          {
+            "id": "winningSide-matches",
+            "ok": true,
+            "detail": "no"
+          }
+        ]
+      }
+    },
+    {
+      "pda": "HLQ3JzEd1kjquCj82n7rDEUeB2v3n6ZgNCmGC4PAayZV",
+      "marketId": "24089364751597",
+      "name": "PYTH SOL/USD >= 72.10 @ 2026-12-02T02:01Z",
+      "rule": {
+        "symbol": "SOL",
+        "strike": "72.10",
+        "endTs": 1796176860
+      },
+      "endTs": 1796176860,
+      "resolved": true,
+      "winningSide": 1,
+      "yesPrice": null,
+      "trade": "https://pm-amm-devnet.vercel.app/market/24089364751597",
+      "verify": {
+        "ok": true,
+        "pda": "HLQ3JzEd1kjquCj82n7rDEUeB2v3n6ZgNCmGC4PAayZV",
+        "name": "PYTH SOL/USD >= 72.10 @ 2026-12-02T02:01Z",
+        "signature": "3txJt3dTgvu6FN4LKMrAQhbhaU5EzvxrrddGXHcrWxfA5guDQ8dXScVerNZMekHrQKkzSzbQTjX7jyrQ3esBLGfy",
+        "side": "yes",
+        "pyth": {
+          "price": "72.16517288",
+          "conf": "0.04630844",
+          "publishTime": 1796176866,
+          "prevPublishTime": 1796176865,
+          "postedSlot": 528508129,
+          "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+        },
+        "checks": [
+          {
+            "id": "rule-in-name",
+            "ok": true,
+            "detail": "PYTH SOL/USD >= 72.10 @ 2026-12-02T02:01Z"
+          },
+          {
+            "id": "name-time-equals-endTs",
+            "ok": true,
+            "detail": "1796176860 vs 1796176860"
+          },
+          {
+            "id": "resolved",
+            "ok": true,
+            "detail": "winningSide=1"
+          },
+          {
+            "id": "resolution-tx-found",
+            "ok": true,
+            "detail": "3txJt3dTgvu6FN4LKMrAQhbhaU5EzvxrrddGXHcrWxfA5guDQ8dXScVerNZMekHrQKkzSzbQTjX7jyrQ3esBLGfy"
+          },
+          {
+            "id": "signed-by-market-authority",
+            "ok": true,
+            "detail": "4FXPJs775W8mUfbBe1nAF1QUGdc5LCxiYgW632HeK7EM"
+          },
+          {
+            "id": "memo-rule-matches",
+            "ok": true,
+            "detail": "PYTH SOL/USD >= 72.10 @ 2026-12-02T02:01Z"
+          },
+          {
+            "id": "pyth-account-matches-feed",
+            "ok": true,
+            "detail": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE (expected 7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE)"
+          },
+          {
+            "id": "publish-time-in-window",
+            "ok": true,
+            "detail": "pt=1796176866 endTs=1796176860 window=120s"
+          },
+          {
+            "id": "outcome-recomputed",
+            "ok": true,
+            "detail": "72.16517288 vs strike 72.10 -> yes"
+          },
+          {
+            "id": "winningSide-matches",
+            "ok": true,
+            "detail": "yes"
+          }
+        ]
+      }
+    }
+  ]
 }

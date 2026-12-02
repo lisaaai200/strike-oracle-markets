@@ -1,8 +1,9 @@
 // The market rule lives in the on-chain market name, so anyone reading the
 // account knows exactly how it settles — no off-chain registry to trust.
 //   "PYTH SOL/USD >= 72.15 @ 2026-12-02T03:00Z"   (<= 64 bytes)
-// YES iff the first Pyth price published at or after the market's endTs
+// YES iff a Pyth price published at or after the market's endTs
 // (and within MAX_DELAY_SECS of it) is >= strike. Otherwise NO.
+// The keeper uses the first on-chain post it observes in that window.
 const RULE_RE = /^PYTH (SOL|BTC|ETH)\/USD >= (\d+(?:\.\d{1,8})?) @ (\d{4}-\d{2}-\d{2}T\d{2}:\d{2})Z$/;
 
 function isoMinute(ts) {

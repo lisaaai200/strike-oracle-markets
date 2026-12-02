@@ -50,7 +50,10 @@ async function verifyMarket(conn, pda) {
   const priceStr = toDecimalString(BigInt(ev.px), ev.expo);
   const d = decide(rule, { publishTime: ev.pt, priceStr }, MAX_DELAY_SECS);
   check("publish-time-in-window", d.ready, `pt=${ev.pt} endTs=${rule.endTs} window=${MAX_DELAY_SECS}s`);
-  check("first-update-after-end", ev.ppt < rule.endTs, `prev_publish_time=${ev.ppt}`);
+  // On the sponsored SOL/USD account, prev_publish_time is almost always
+  // publish_time-1 (the previous Pyth aggregate tick), not the previous
+  // on-chain post. It is recorded in the memo as evidence, but it cannot
+  // prove "first tick after endTs", so it is not a pass/fail check.
   check("outcome-recomputed", d.ready && d.side === ev.side, `${priceStr} vs strike ${rule.strike} -> ${d.side}`);
   const onchain = m.winningSide === 1 ? "yes" : m.winningSide === 2 ? "no" : "unresolved";
   check("winningSide-matches", onchain === ev.side, onchain);

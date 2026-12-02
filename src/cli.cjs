@@ -7,7 +7,8 @@
 const fs = require("fs");
 const path = require("path");
 const { ComputeBudgetProgram } = require("@solana/web3.js");
-const { FEEDS, MAX_DELAY_SECS, MAX_SPOT_AGE_SECS, APP_URL } = require("./config.cjs");
+const { randomU48, CU } = require("@pm-amm/sdk");
+const { FEEDS, MAX_DELAY_SECS, MAX_SPOT_AGE_SECS, APP_URL, USDC_MINT } = require("./config.cjs");
 const { readFeed, pushFeedAccount } = require("./pyth.cjs");
 const { formatRule, parseRule, decide, niceStrike } = require("./rules.cjs");
 const { memoIx } = require("./memo.cjs");
@@ -41,13 +42,33 @@ async function create(a) {
   const endTs = Math.ceil((now + minutes * 60) / 60) * 60; // whole minute, so the name is exact
   const name = formatRule({ symbol, strike, endTs });
   const liquidity = Number(a.liquidity || 50);
-  // createMarket computes endTs = now + durationSecs at send time; aim at our whole minute.
-  const durationSecs = endTs - Math.floor(Date.now() / 1000);
-  const res = await client.send.createMarket({ name, durationSecs, initialPriceBps: Number(a["initial-bps"] || 5000), depositUsdc: liquidity });
-  const m = await client.fetchMarket(new chain.PublicKey(res.marketPda));
+  // Pin endTs ourselves: send.createMarket sets endTs = now + duration at send time, which can drift.
+  const marketId = randomU48();
+  const market = client.marketPda(marketId);
+  const ixs = [
+    ComputeBudgetProgram.setComputeUnitLimit({ units: CU.HEAVY }),
+    await client.ix.initializeMarket({
+      authority: kp.publicKey,
+      marketId,
+      endTs,
+      name,
+      initialPriceBps: Number(a["initial-bps"] || 5000),
+      collateralMint: USDC_MINT,
+    }),
+  ];
+  if (liquidity > 0) {
+    ixs.push(await client.ix.depositLiquidity({
+      signer: kp.publicKey,
+      market,
+      amount: Math.floor(liquidity * 1e6),
+      collateralMint: USDC_MINT,
+    }));
+  }
+  const signature = await client.sendIxs(ixs);
+  const m = await client.fetchMarket(market);
   const actualEnd = m.endTs.toNumber();
-  console.log(JSON.stringify({ created: name, marketPda: res.marketPda, marketId: res.marketId, signature: res.signature, endTs: actualEnd, nameEndTs: endTs, spot: obs.priceStr, trade: `${APP_URL}/market/${res.marketId}` }, null, 2));
-  if (actualEnd !== endTs) console.warn(`note: on-chain endTs ${actualEnd} differs from name by ${actualEnd - endTs}s; settlement uses the name's time only if they match`);
+  if (actualEnd !== endTs) throw new Error(`endTs mismatch: on-chain ${actualEnd} vs name ${endTs}`);
+  console.log(JSON.stringify({ created: name, marketPda: market.toBase58(), marketId, signature, endTs: actualEnd, spot: obs.priceStr, trade: `${APP_URL}/market/${marketId}` }, null, 2));
 }
 
 /** One pass: resolve every due market of ours. Returns how many are still waiting. */
