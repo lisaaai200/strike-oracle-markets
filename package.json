@@ -1,0 +1,21 @@
+{
+  "name": "strike-oracle-markets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Oracle-settled price prediction markets on Solana devnet: pm-AMM markets whose rule is written on-chain and resolved from the Pyth push-oracle account, with the evidence in a memo anyone can re-check.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "create": "node src/cli.cjs create",
+    "watch": "node src/cli.cjs watch",
+    "resolve": "node src/cli.cjs resolve",
+    "snapshot": "node src/cli.cjs snapshot",
+    "verify": "node src/verify.cjs"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.0.0",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/spl-token": "^0.4.0",
+    "@solana/web3.js": "^1.98.0"
+  }
+}

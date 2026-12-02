@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strike — oracle-settled price markets on Solana devnet</title>
+<style>
+  :root { --bg:#0b0d12; --card:#141822; --line:#232a38; --fg:#e8ecf3; --mut:#8a94a8; --yes:#2fd28a; --no:#ff6b6b; --acc:#9b8cff; }
+  * { box-sizing:border-box } body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg) }
+  main { max-width:1060px; margin:0 auto; padding:28px 18px 60px }
+  h1 { margin:0 0 4px; font-size:28px } .sub { color:var(--mut); margin:0 0 22px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:22px }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px }
+  .k { color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:.06em } .v { font-size:22px; font-weight:600 }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden }
+  th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top } th { color:var(--mut); font-weight:500; font-size:13px }
+  tr:last-child td { border-bottom:0 } a { color:var(--acc) } code { font-size:12.5px; color:#c9d1e3 }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; font-weight:600 }
+  .yes { background:#11372a; color:var(--yes) } .no { background:#3a1a1d; color:var(--no) } .open { background:#262046; color:var(--acc) } .bad { background:#3a1a1d; color:var(--no) }
+  details summary { cursor:pointer; color:var(--mut) } ul.checks { margin:6px 0 0; padding-left:18px; font-size:13px }
+  .how { margin-top:26px } .how li { margin:4px 0 } .mut { color:var(--mut) }
+</style>
+</head>
+<body>
+<main>
+  <h1>Strike</h1>
+  <p class="sub">Price prediction markets on Solana whose rule is written on-chain and settled from the Pyth oracle — with the evidence in the settlement transaction, so anyone can re-check it. <b>Devnet only, test tokens only.</b></p>
+
+  <div class="grid">
+    <div class="card"><div class="k">Pyth SOL/USD (devnet, live)</div><div class="v" id="spot">…</div><div class="mut" id="spotmeta"></div></div>
+    <div class="card"><div class="k">Markets</div><div class="v" id="count">…</div><div class="mut" id="resolvedCount"></div></div>
+    <div class="card"><div class="k">Resolutions verified</div><div class="v" id="verified">…</div><div class="mut">re-checked by <code>src/verify.cjs</code></div></div>
+    <div class="card"><div class="k">Keeper</div><div class="v" style="font-size:14px;word-break:break-all" id="keeper">…</div><div class="mut" id="gen"></div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Market rule (on-chain name)</th><th>Ends (UTC)</th><th>YES price / outcome</th><th>Evidence</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="4" class="mut">loading…</td></tr></tbody>
+  </table>
+
+  <section class="how card">
+    <h3 style="margin-top:0">How a Strike market settles</h3>
+    <ol>
+      <li>The rule is the market's on-chain name: <code>PYTH SOL/USD &gt;= 72.15 @ 2026-12-02T03:00Z</code>. The time must equal the market's <code>endTs</code>.</li>
+      <li>YES iff the first Pyth SOL/USD update published at or after <code>endTs</code> (within 120 s) is ≥ the strike; otherwise NO.</li>
+      <li>The keeper polls the Pyth push-oracle account every 3 s after expiry and resolves the pm-AMM market in one transaction with a memo holding the raw evidence: price, confidence, exponent, publish time, previous publish time and posted slot.</li>
+      <li><code>prev_publish_time &lt; endTs ≤ publish_time</code> proves it used the first update after expiry. Anyone can run <code>node src/verify.cjs &lt;market&gt;</code> to recompute the outcome.</li>
+      <li>Trading runs on the PREDICT pm-AMM (dynamic liquidity, 2% fee). Each market links to the devnet reference app for one-click trading with a burner wallet.</li>
+    </ol>
+  </section>
+</main>
+<script>
+const RPC = "https://api.devnet.solana.com";
+const PYTH_SOL = "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE";
+const solscan = (x, kind) => `https://solscan.io/${kind}/${x}?cluster=devnet`;
+const fmtTime = (t) => new Date(t * 1000).toISOString().replace("T", " ").slice(0, 16);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function liveSpot() {
+  try {
+    const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getAccountInfo", params: [PYTH_SOL, { encoding: "base64" }] }) });
+    const b64 = (await r.json()).result.value.data[0];
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const dv = new DataView(bytes.buffer);
+    let o = 40; const lvl = bytes[o++]; if (lvl === 0) o++; o += 32;
+    const price = dv.getBigInt64(o, true); o += 8; const conf = dv.getBigUint64(o, true); o += 8;
+    const expo = dv.getInt32(o, true); o += 4; const pt = Number(dv.getBigInt64(o, true));
+    const scale = 10 ** -expo;
+    document.getElementById("spot").textContent = "$" + (Number(price) / scale).toFixed(4);
+    document.getElementById("spotmeta").textContent = `±${(Number(conf) / scale).toFixed(4)} · published ${Math.max(0, Math.floor(Date.now() / 1000) - pt)}s ago`;
+  } catch (e) { document.getElementById("spotmeta").textContent = "RPC busy, retrying…"; }
+}
+
+async function load() {
+  const d = await (await fetch("data.json", { cache: "no-store" })).json();
+  document.getElementById("keeper").innerHTML = `<a href="${solscan(d.keeper, "account")}">${d.keeper}</a>`;
+  document.getElementById("gen").textContent = "snapshot " + fmtTime(d.generatedAt) + " UTC";
+  const res = d.markets.filter((m) => m.resolved);
+  document.getElementById("count").textContent = d.markets.length;
+  document.getElementById("resolvedCount").textContent = `${res.length} resolved · ${d.markets.length - res.length} open`;
+  document.getElementById("verified").textContent = `${res.filter((m) => m.verify && m.verify.ok).length} / ${res.length}`;
+  const rows = d.markets.map((m) => {
+    let status;
+    if (!m.resolved) status = `<span class="pill open">open</span> ${m.yesPrice != null ? (m.yesPrice * 100).toFixed(1) + "% YES" : ""}<br><a href="${m.trade}">trade on pm-AMM ↗</a>`;
+    else status = m.winningSide === 1 ? `<span class="pill yes">YES</span>` : `<span class="pill no">NO</span>`;
+    let ev = `<a href="${solscan(m.pda, "account")}">market</a>`;
+    if (m.verify) {
+      const v = m.verify;
+      ev += v.signature ? ` · <a href="${solscan(v.signature, "tx")}">settlement tx</a>` : "";
+      ev += v.pyth ? `<br>Pyth ${esc(v.pyth.price)} ±${esc(v.pyth.conf)} @ ${fmtTime(v.pyth.publishTime)}:${String(new Date(v.pyth.publishTime * 1000).getUTCSeconds()).padStart(2, "0")}` : "";
+      ev += `<details><summary>${v.ok ? '<span class="pill yes">verified</span>' : '<span class="pill bad">check failed</span>'} ${(v.checks || []).filter((c) => c.ok).length}/${(v.checks || []).length} checks</summary><ul class="checks">${(v.checks || []).map((c) => `<li>${c.ok ? "✅" : "❌"} ${esc(c.id)} <span class="mut">${esc(c.detail ?? "")}</span></li>`).join("")}</ul></details>`;
+    }
+    return `<tr><td><code>${esc(m.name)}</code></td><td>${fmtTime(m.endTs)}</td><td>${status}</td><td>${ev}</td></tr>`;
+  });
+  document.getElementById("rows").innerHTML = rows.join("") || `<tr><td colspan="4" class="mut">no markets yet</td></tr>`;
+}
+load(); liveSpot(); setInterval(liveSpot, 20000);
+</script>
+</body>
+</html>

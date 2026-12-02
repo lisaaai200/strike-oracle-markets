@@ -1,0 +1,4 @@
+node_modules/
+*.key.json
+devnet-wallet.json
+.env
