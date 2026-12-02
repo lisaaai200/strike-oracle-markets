@@ -1,1 +1,14 @@
-{"generatedAt":0,"cluster":"devnet","keeper":"4FXPJs775W8mUfbBe1nAF1QUGdc5LCxiYgW632HeK7EM","feeds":{},"markets":[]}
+{
+  "generatedAt": 1796176046,
+  "cluster": "devnet",
+  "keeper": "4FXPJs775W8mUfbBe1nAF1QUGdc5LCxiYgW632HeK7EM",
+  "feeds": {
+    "SOL": {
+      "price": "72.13000119",
+      "conf": "0.03389881",
+      "publishTime": 1796176027,
+      "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+    }
+  },
+  "markets": []
+}
